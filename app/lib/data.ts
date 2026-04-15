@@ -34,6 +34,8 @@ export interface WebProject {
     techStack: string[];
     link?: string;
     github?: string;
+    image_url?: string;
+    slug?: string;
 }
 
 export interface Dictionary {
@@ -273,7 +275,7 @@ const webProjectsId: WebProject[] = [
     {
         id: "acadlabs",
         title: "AcadLabs AI Chat",
-        description: "Platform obrolan (chat) berbasis AI yang dirancang untuk berbagai kebutuhan, menyajikan respon cepat dan interaktif.",
+        description: "Platform obrolan (chat) berbasis AI yang dirancang for berbagai kebutuhan, menyajikan respon cepat dan interaktif.",
         techStack: ["Next.js", "Tailwind CSS", "AI Integration", "TypeScript", "Supabase", "Groq API", "OpenAI API", "Framer Motion"],
         link: "https://www.acadlabs.fun/",
     },
@@ -436,4 +438,3 @@ export const dictionaries: Record<"id" | "en", Dictionary> = {
 };
 
 export const cvData = cvDataId;
-export const webProjects = webProjectsId;
