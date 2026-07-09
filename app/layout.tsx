@@ -1,17 +1,20 @@
 import type { Metadata, Viewport } from 'next'
-import { Space_Grotesk, JetBrains_Mono } from 'next/font/google'
+import { IBM_Plex_Sans, IBM_Plex_Mono } from 'next/font/google'
 import { Analytics } from '@vercel/analytics/next'
 import { LanguageProvider } from './lib/LanguageContext'
+import { GlobalCursor } from './components/shared/global-cursor'
 import './globals.css'
 
-const spaceGrotesk = Space_Grotesk({ 
+const ibmPlexSans = IBM_Plex_Sans({ 
   subsets: ["latin"],
+  weight: ['400', '500', '600', '700'],
   variable: '--font-sans',
   display: 'swap',
 })
 
-const jetbrainsMono = JetBrains_Mono({ 
+const ibmPlexMono = IBM_Plex_Mono({
   subsets: ["latin"],
+  weight: ['400', '500', '600'],
   variable: '--font-mono',
   display: 'swap',
 })
@@ -19,7 +22,7 @@ const jetbrainsMono = JetBrains_Mono({
 import { cvData } from './lib/data'
 
 export const metadata: Metadata = {
-  title: `${cvData.name} | Software Engineer`,
+  title: `${cvData.name} | Software Engineer | Blueprint`,
   description: cvData.about[0],
   generator: 'v0.app',
   icons: {
@@ -42,7 +45,7 @@ export const metadata: Metadata = {
 }
 
 export const viewport: Viewport = {
-  themeColor: '#030303',
+  themeColor: '#0F1B2D',
   width: 'device-width',
   initialScale: 1,
 }
@@ -53,9 +56,10 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="id" className={`${spaceGrotesk.variable} ${jetbrainsMono.variable}`}>
-      <body className="font-sans antialiased bg-[#030303] text-white overflow-x-hidden">
+    <html lang="id" className={`${ibmPlexSans.variable} ${ibmPlexMono.variable}`}>
+      <body className="font-sans antialiased bg-[var(--blueprint)] text-[var(--paper-ink)] overflow-x-hidden blueprint-grid">
         <LanguageProvider>
+          <GlobalCursor />
           {children}
         </LanguageProvider>
         <Analytics />

@@ -18,9 +18,7 @@ export interface CVData {
     about: string[];
     swot: {
         strengths: string[];
-        weaknesses: string[];
         opportunities: string[];
-        threats: string[];
     };
     experiences: Experience[];
     achievements: Achievement[];
@@ -29,12 +27,14 @@ export interface CVData {
 
 export interface WebProject {
     id: string;
-    title: string;
-    description: string;
+    title_en: string;
+    title_id: string;
+    description_en: string;
+    description_id: string;
     techStack: string[];
     link?: string;
     github?: string;
-    image_url?: string;
+    image_url?: string | string[];
     slug?: string;
 }
 
@@ -51,9 +51,7 @@ export interface Dictionary {
         titleHighlight: string;
         skillsLabel: string;
         strengthsLabel: string;
-        weaknessesLabel: string;
         opportunitiesLabel: string;
-        threatsLabel: string;
     };
     work: {
         titlePrefix: string;
@@ -95,17 +93,9 @@ const cvDataId: CVData = {
             "Memiliki kemampuan persuasi untuk mempengaruhi orang lain dalam mencapai tujuan bersama.",
             "Terbiasa bekerja secara rapi, terstruktur, dan sistematis dalam menyelesaikan tugas."
         ],
-        weaknesses: [
-            "Masih kurang percaya diri dalam menghadapi atau mencoba hal-hal baru.",
-            "Membutuhkan waktu lebih untuk beradaptasi dengan lingkungan dan orang-orang baru."
-        ],
         opportunities: [
             "Memiliki lingkungan yang mendukung, baik dari keluarga maupun sekitar, yang dapat membantu dalam pengembangan diri.",
             "Adanya motivasi eksternal yang mendorong untuk terus memperbaiki kekurangan dan meningkatkan kemampuan."
-        ],
-        threats: [
-            "Adanya distraksi dari penggunaan handphone, game, dan media sosial yang dapat mengganggu fokus.",
-            "Keterbatasan waktu akibat tuntutan sekolah dan aktivitas lainnya."
         ]
     },
     experiences: [
@@ -185,17 +175,9 @@ const cvDataEn: CVData = {
             "Possesses strong persuasive skills to influence others towards achieving common goals.",
             "Accustomed to working in a neat, structured, and systematic manner to accomplish tasks effectively."
         ],
-        weaknesses: [
-            "Sometimes struggle with self-confidence when facing or trying entirely new things.",
-            "Require additional time to fully adapt to new environments and unfamiliar people.",
-        ],
         opportunities: [
             "Blessed with a highly supportive environment, both from family and peers, which aids continuous personal development.",
             "Driven by external motivation that encourages constant improvement and skill enhancement."
-        ],
-        threats: [
-            "Potential distractions from mobile device usage, gaming, and social media that may disrupt focus.",
-            "Time constraints due to demanding academic requirements and other extracurricular activities."
         ]
     },
     experiences: [
@@ -264,68 +246,6 @@ const cvDataEn: CVData = {
     ]
 };
 
-const webProjectsId: WebProject[] = [
-    {
-        id: "beaulytics",
-        title: "Platform Beaulytics",
-        description: "Platform berbasis web e-commerce untuk edukasi dan analisis skincare. Terintegrasi dengan teknologi AI untuk membantu analisis produk dan kebutuhan pengguna.",
-        techStack: ["Next.js", "AI Integration", "Tailwind CSS", "TypeScript", "Supabase", "Framer Motion"],
-        link: "https://beaulytics.com/",
-    },
-    {
-        id: "acadlabs",
-        title: "AcadLabs AI Chat",
-        description: "Platform obrolan (chat) berbasis AI yang dirancang for berbagai kebutuhan, menyajikan respon cepat dan interaktif.",
-        techStack: ["Next.js", "Tailwind CSS", "AI Integration", "TypeScript", "Supabase", "Groq API", "OpenAI API", "Framer Motion"],
-        link: "https://www.acadlabs.fun/",
-    },
-    {
-        id: "youtube-clone",
-        title: "YouTube Clone",
-        description: "Aplikasi web replika YouTube yang menampilkan daftar video, pemutar video, dan antarmuka yang responsif.",
-        techStack: ["Next.js", "API Integration", "Tailwind CSS", "TypeScript", "Youtube API", "Supabase", "Framer Motion", "GSAP"],
-        link: "https://clone-yt-zeta.vercel.app/login",
-    },
-    {
-        id: "portfolio",
-        title: "Personal Portfolio",
-        description: "Website portofolio interaktif yang menonjolkan animasi mulus dan desain modern untuk menampilkan pengalaman dan karya.",
-        techStack: ["Next.js", "Tailwind CSS", "GSAP", "TypeScript", "Framer Motion"],
-        link: "https://my-porto-alpha-beige.vercel.app/",
-    }
-];
-
-const webProjectsEn: WebProject[] = [
-    {
-        id: "beaulytics",
-        title: "Beaulytics Platform",
-        description: "An e-commerce web platform focused on skincare education and analysis. Embedded with AI technologies to assist users in evaluating products and identifying their specific needs.",
-        techStack: ["Next.js", "AI Integration", "Tailwind CSS", "TypeScript", "Supabase", "Framer Motion"],
-        link: "https://beaulytics.com/",
-    },
-    {
-        id: "acadlabs",
-        title: "AcadLabs AI Chat",
-        description: "An AI-powered chatting platform designed to cater to various use cases, delivering highly responsive and interactive conversational experiences.",
-        techStack: ["Next.js", "Tailwind CSS", "AI Integration", "TypeScript", "Supabase", "Groq API", "OpenAI API", "Framer Motion"],
-        link: "https://www.acadlabs.fun/",
-    },
-    {
-        id: "youtube-clone",
-        title: "YouTube Clone",
-        description: "A replica YouTube web application featuring a robust video listing, an integrated video player, and a fully responsive user interface.",
-        techStack: ["Next.js", "API Integration", "Tailwind CSS", "TypeScript", "Youtube API", "Supabase", "Framer Motion", "GSAP"],
-        link: "https://clone-yt-zeta.vercel.app/login",
-    },
-    {
-        id: "portfolio",
-        title: "Personal Portfolio",
-        description: "An interactive portfolio website highlighting seamless animations and a modern aesthetic design to optimally showcase my professional experiences and projects.",
-        techStack: ["Next.js", "Tailwind CSS", "GSAP", "TypeScript", "Framer Motion"],
-        link: "https://my-porto-alpha-beige.vercel.app/",
-    }
-];
-
 export const techStack = [
     "Next.js",
     "React.js",
@@ -344,6 +264,8 @@ export const techStack = [
     "UI/UX Design"
 ];
 
+export const fallbackWebProjects: WebProject[] = [];
+
 export const dictionaries: Record<"id" | "en", Dictionary> = {
     id: {
         hero: {
@@ -358,9 +280,7 @@ export const dictionaries: Record<"id" | "en", Dictionary> = {
             titleHighlight: "Siapa Saya.",
             skillsLabel: "Keahlian",
             strengthsLabel: "Kekuatan",
-            weaknessesLabel: "Kelemahan",
             opportunitiesLabel: "Peluang",
-            threatsLabel: "Tantangan",
         },
         work: {
             titlePrefix: "Perjalanan",
@@ -388,7 +308,7 @@ export const dictionaries: Record<"id" | "en", Dictionary> = {
             },
         },
         cvData: cvDataId,
-        webProjects: webProjectsId,
+        webProjects: fallbackWebProjects,
     },
     en: {
         hero: {
@@ -403,9 +323,7 @@ export const dictionaries: Record<"id" | "en", Dictionary> = {
             titleHighlight: "Who I Am.",
             skillsLabel: "Skills",
             strengthsLabel: "Strengths",
-            weaknessesLabel: "Weaknesses",
             opportunitiesLabel: "Opportunities",
-            threatsLabel: "Threats",
         },
         work: {
             titlePrefix: "My Professional",
@@ -433,7 +351,7 @@ export const dictionaries: Record<"id" | "en", Dictionary> = {
             },
         },
         cvData: cvDataEn,
-        webProjects: webProjectsEn,
+        webProjects: fallbackWebProjects,
     }
 };
 

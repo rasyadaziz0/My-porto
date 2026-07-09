@@ -29,7 +29,12 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
   const handleSetLang = (newLang: Locale) => {
     setLang(newLang)
     localStorage.setItem("portfolio_lang", newLang)
+    document.documentElement.lang = newLang
   }
+
+  useEffect(() => {
+    document.documentElement.lang = lang
+  }, [lang])
 
   // Prevent hydration mismatch by returning null or a generic state until mounted,
   // but for a smooth SPA, returning default ID is fine, and we rely on useEffect for Client Component.

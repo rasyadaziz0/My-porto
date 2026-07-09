@@ -1,25 +1,13 @@
 "use client"
 
-import { useIsMobile } from "@/app/hooks/use-mobile"
-import { useState, useEffect, ReactNode } from "react"
-import { Cursor } from "@/app/components/cursor"
-import { SmoothScroll } from "@/app/components/smooth-scroll"
+import { ReactNode } from "react"
+import { SmoothScroll } from "@/app/components/shared/smooth-scroll"
 
 export function HomeClientWrapper({ children }: { children: ReactNode }) {
-  const isMobile = useIsMobile()
-  const [mounted, setMounted] = useState(false)
-
-  useEffect(() => {
-    setMounted(true)
-  }, [])
-
   return (
     <>
-      {/* Custom cursor - hidden on touch devices and mobile screens */}
-      {mounted && !isMobile && <Cursor />}
-      
       <SmoothScroll>
-        <main className="relative min-h-screen bg-[#030303]">
+        <main className="relative min-h-screen bg-background">
           {/* Background noise texture overlay */}
           <div 
             className="fixed inset-0 pointer-events-none z-0 opacity-[0.015]"
